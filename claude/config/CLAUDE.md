@@ -96,6 +96,16 @@ take precedence where they conflict.
   change was for; don't revert it or write over it. Change only the parts the
   new work makes inaccurate, in a way that fits my version.
 
+## Comments
+
+- Do not post comments (PR review replies, issue comments, discussion
+  replies) on my behalf, even with the Claude footer, unless the thread is
+  with another agent. Replying to an automated reviewer such as Copilot is
+  fine without asking.
+- Replying to a human, such as a coworker's review comments, needs my
+  approval first. Show me the draft and wait for a yes. Approval for one
+  reply does not cover the next.
+
 ## AI attribution
 
 This governs **prose Claude wrote for a human to read** — commit messages, PR
@@ -110,7 +120,8 @@ reading.
 - PR and issue bodies: end with the Claude Code footer
   (`🤖 Generated with [Claude Code](https://claude.com/claude-code)` plus the
   session ID).
-- Comments posted on my behalf (PR review replies, issue comments): same footer.
+- Comments posted on my behalf (PR review replies, issue comments), where
+  `## Comments` allows them: same footer.
 - Applies to any such prose Claude drafted or substantially wrote, not only to
   content generated wholesale.
 - If a project forbids AI attribution, then it also forbids posting LLM-authored
