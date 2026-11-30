@@ -57,3 +57,5 @@ venv
 CLAUDE.md
 CLAUDE.local.md
 agents.local.md
+
+**/.claude/settings.local.json
