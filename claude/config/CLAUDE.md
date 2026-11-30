@@ -86,6 +86,16 @@ take precedence where they conflict.
 - Docs meant for people follow a similar shape: principles and short step
   lists up top, implementation specifics further down or collapsed.
 
+## Updating commit messages, PRs, and issues
+
+- I may have edited a commit message, PR title or description, or issue since
+  you last wrote it. Before changing one, read its current text from the
+  source (`git log`, `gh pr view`, `gh issue view`), never from a copy you
+  kept locally or wrote earlier in the session.
+- Treat any change I made as intentional. Keep my wording and honour what the
+  change was for; don't revert it or write over it. Change only the parts the
+  new work makes inaccurate, in a way that fits my version.
+
 ## AI attribution
 
 This governs **prose Claude wrote for a human to read** — commit messages, PR
