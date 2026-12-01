@@ -7,6 +7,7 @@ Global configuration for [Claude Code](https://claude.ai/code).
 - Installs Claude Code via the native installer (`install.sh`)
 - Symlinks every file in `config/` → `~/.claude/` (currently `settings.json`,
   `CLAUDE.md` and `statusline-account.sh`)
+- Links each [skill](#skills) in `config/skills/` into both profiles
 - Sets up a separate [Permanent profile](#permanent-profile) for repositories
   in the Permanent workspace
 
@@ -75,6 +76,22 @@ preferences that apply to **every** project (working style, git habits, editing
 defaults). Project-level `CLAUDE.md` files take precedence where they conflict.
 Edit it directly — keep it cross-project; project-specific rules belong in that
 project's own `CLAUDE.md`.
+
+## Skills
+
+Each directory in `config/skills/` is a skill: a `SKILL.md` with instructions
+that load only when a task calls for them. Use one for an occasional multi-step
+workflow, and `CLAUDE.md` for what every session needs.
+
+`install.sh` links each skill separately into `~/.claude/skills/` and
+`~/.claude-permanent/skills/`, leaving everything already there alone. If a
+skill's name is already taken by something other than a symlink, `install.sh`
+warns and skips it. To add a skill, create `config/skills/<name>/SKILL.md` and
+run `install.sh` again.
+
+| Skill              | Purpose                                             |
+| ------------------ | --------------------------------------------------- |
+| `adopt-lint-rules` | Adopt new lint rules so that every commit passes CI |
 
 ## Permanent profile
 

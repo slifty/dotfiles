@@ -92,6 +92,18 @@ Edit `Brewfile` in the root directory. Use these formats:
 3. The bootstrap process will automatically symlink it to `$HOME`
 4. Example: `vim/vimrc.symlink` becomes `~/.vimrc`
 
+### Linking Into a Directory an Application Manages
+
+Some applications keep their own files in the directory you need to link into.
+In that case:
+
+1. Link each entry separately from the topic's `install.sh`, rather than
+   replacing the whole directory
+2. If something other than a symlink already has an entry's name, warn and skip
+   it. Don't back it up in that directory, where the application could still
+   load it
+3. Describe the layout in the topic's README, including how to add an entry
+
 ## Working with Local Configuration
 
 ### Environment Variables (`.env`)
