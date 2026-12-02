@@ -21,6 +21,9 @@ take precedence where they conflict.
 
 - Do not commit or push unless explicitly asked.
 - Never commit secrets or local-only config (`.env`, credentials, tokens).
+- Stage files by explicit path. Never use `git add -A`, `git add .`, or
+  `git commit -a`; they sweep in stray files such as tool backups. Check
+  `git status` before committing and confirm every staged file belongs.
 - On a working branch, fix review feedback by amending the commit that
   introduced the problem — `git commit --amend`, or a fixup and autosquash when
   it is not `HEAD`. Do not append a follow-up commit that undoes or patches an
