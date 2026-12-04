@@ -27,16 +27,16 @@ is a symlink to it, so edits here apply everywhere.
 
 Current keys:
 
-| Key                        | Purpose                                               |
-| -------------------------- | ----------------------------------------------------- |
-| `alwaysThinkingEnabled`    | Extended thinking on by default                       |
-| `effortLevel`              | Persisted reasoning effort (`high`)                   |
-| `skipAutoPermissionPrompt` | Don't prompt for the auto-permission opt-in           |
-| `permissions`              | `defaultMode: auto`, plus an explicit allow/deny list |
-| `attribution`              | Strips the `Co-Authored-By` trailer from commits      |
-| `spinnerVerbs`             | Custom "thinking" phrases (see below)                 |
-| `theme`                    | Follow the system light/dark appearance               |
-| `statusLine`               | Shows the signed-in account and organization          |
+| Key                        | Purpose                                          |
+| -------------------------- | ------------------------------------------------ |
+| `alwaysThinkingEnabled`    | Extended thinking on by default                  |
+| `effortLevel`              | Persisted reasoning effort (`high`)              |
+| `skipAutoPermissionPrompt` | Don't prompt for the auto-permission opt-in      |
+| `permissions`              | `defaultMode: auto`, plus an explicit allow list |
+| `attribution`              | Strips the `Co-Authored-By` trailer from commits |
+| `spinnerVerbs`             | Custom "thinking" phrases (see below)            |
+| `theme`                    | Follow the system light/dark appearance          |
+| `statusLine`               | Shows the signed-in account and organization     |
 
 ## Commit attribution
 
