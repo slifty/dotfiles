@@ -7,8 +7,6 @@ source ~/.dotfiles/lib/functions.sh
 
 CLAUDE_CONFIG_DIR="$HOME/.claude"
 DOTFILES_CLAUDE_CONFIG="$HOME/.dotfiles/claude/config"
-DOTFILES_CLAUDE_PERMANENT="$HOME/.dotfiles/claude/permanent"
-CLAUDE_PERMANENT_CONFIG_DIR="$HOME/.claude-permanent"
 
 # Install Claude Code via native installer
 if ! command -v claude &> /dev/null; then
@@ -73,14 +71,22 @@ for src in "$DOTFILES_CLAUDE_CONFIG"/*; do
 done
 link_skills "$CLAUDE_CONFIG_DIR"
 
-# The Permanent profile shares the base settings and project history, and
+# Each extra profile shares the base settings and project history, and
 # imports the base CLAUDE.md from its own
-info "Setting up the Permanent Claude Code profile"
-mkdir -p "$CLAUDE_PERMANENT_CONFIG_DIR"
-link_config "$DOTFILES_CLAUDE_CONFIG/settings.json" "$CLAUDE_PERMANENT_CONFIG_DIR/settings.json"
-link_config "$DOTFILES_CLAUDE_PERMANENT/CLAUDE.md" "$CLAUDE_PERMANENT_CONFIG_DIR/CLAUDE.md"
 mkdir -p "$CLAUDE_CONFIG_DIR/projects"
-link_config "$CLAUDE_CONFIG_DIR/projects" "$CLAUDE_PERMANENT_CONFIG_DIR/projects"
-link_skills "$CLAUDE_PERMANENT_CONFIG_DIR"
+setup_profile() {
+	label="$1"
+	profile_dir="$HOME/.claude-$2"
+	dotfiles_profile="$HOME/.dotfiles/claude/$2"
+
+	info "Setting up the ${label} Claude Code profile"
+	mkdir -p "$profile_dir"
+	link_config "$DOTFILES_CLAUDE_CONFIG/settings.json" "$profile_dir/settings.json"
+	link_config "$dotfiles_profile/CLAUDE.md" "$profile_dir/CLAUDE.md"
+	link_config "$CLAUDE_CONFIG_DIR/projects" "$profile_dir/projects"
+	link_skills "$profile_dir"
+}
+setup_profile "Permanent" permanent
+setup_profile "Philanthropy Data Commons" pdc
 
 success "Claude Code configuration complete"

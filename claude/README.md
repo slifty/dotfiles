@@ -8,8 +8,8 @@ Global configuration for [Claude Code](https://claude.ai/code).
 - Symlinks every file in `config/` → `~/.claude/` (currently `settings.json`,
   `CLAUDE.md` and `statusline-account.sh`)
 - Links each [skill](#skills) in `config/skills/` into both profiles
-- Sets up a separate [Permanent profile](#permanent-profile) for repositories
-  in the Permanent workspace
+- Sets up separate [profiles](#profiles) for the Permanent and Philanthropy
+  Data Commons workspaces
 
 The symlinks are created at provision time by `install.sh`, which `bootstrap.sh`
 runs automatically. It follows the same nested-config pattern as
@@ -83,8 +83,8 @@ Each directory in `config/skills/` is a skill: a `SKILL.md` with instructions
 that load only when a task calls for them. Use one for an occasional multi-step
 workflow, and `CLAUDE.md` for what every session needs.
 
-`install.sh` links each skill separately into `~/.claude/skills/` and
-`~/.claude-permanent/skills/`, leaving everything already there alone. If a
+`install.sh` links each skill separately into `~/.claude/skills/` and each
+profile's `skills/`, leaving everything already there alone. If a
 skill's name is already taken by something other than a symlink, `install.sh`
 warns and skips it. To add a skill, create `config/skills/<name>/SKILL.md` and
 run `install.sh` again.
@@ -93,29 +93,38 @@ run `install.sh` again.
 | ------------------ | --------------------------------------------------- |
 | `adopt-lint-rules` | Adopt new lint rules so that every commit passes CI |
 
-## Permanent profile
+## Profiles
 
-Repositories under the Permanent workspace (`~/Code/permanent` by default;
-override with `CLAUDE_PERMANENT_ROOT`) run Claude Code against a separate
-configuration directory, `~/.claude-permanent`, so they sign in to the
-Permanent account while everything else keeps the personal one.
+Some workspaces run Claude Code against their own configuration directory,
+`~/.claude-<profile>`, so they sign in to a different account while everything
+else keeps the personal one.
 
-- `permanent.zsh` wraps `claude`: inside the workspace it sets
-  `CLAUDE_CONFIG_DIR`, layers `permanent/settings.json` over the base settings
-  with `--settings`, and loads the Tank plugins listed in
+| Profile     | Workspace (override)                                                        |
+| ----------- | --------------------------------------------------------------------------- |
+| `permanent` | `~/Code/permanent` (`CLAUDE_PERMANENT_ROOT`)                                |
+| `pdc`       | `~/Code/open-tech-strategies/philanthropy-data-commons` (`CLAUDE_PDC_ROOT`) |
+
+- `profiles.zsh` wraps `claude`: inside a workspace it sets
+  `CLAUDE_CONFIG_DIR` and layers `<profile>/settings.json` over the base
+  settings with `--settings`. `command claude` skips the wrapper.
+- For `permanent`, the wrapper also loads the Tank plugins listed in
   `CLAUDE_PERMANENT_PLUGINS` straight from the local checkout with
   `--plugin-dir`, so plugin edits apply on the next session without a
-  reinstall. `command claude` skips the wrapper.
-- `install.sh` links `~/.claude-permanent/settings.json` to the base
-  `config/settings.json`, so the profile inherits every base setting, and
-  `~/.claude-permanent/CLAUDE.md` to `permanent/CLAUDE.md`, which imports the
-  base `CLAUDE.md` before adding Permanent-only instructions.
-- `~/.claude-permanent/projects` links to `~/.claude/projects`, so session
-  history and auto-memory for Permanent repositories carry over.
-- Put Permanent-only settings in `permanent/settings.json`; lists such as
+  reinstall.
+- `install.sh` links `~/.claude-<profile>/settings.json` to the base
+  `config/settings.json`, so each profile inherits every base setting, and
+  `~/.claude-<profile>/CLAUDE.md` to `<profile>/CLAUDE.md`, which imports the
+  base `CLAUDE.md` before adding workspace-only instructions.
+- `~/.claude-<profile>/projects` links to `~/.claude/projects`, so session
+  history and auto-memory carry over.
+- Put workspace-only settings in `<profile>/settings.json`; lists such as
   `permissions.allow` merge with the base rather than replace it.
-- Run `/login` once in a Permanent repository to sign in to the Permanent
-  account; its credentials are stored separately from the personal account.
+- Run `/login` once in each workspace to sign in to its account; its
+  credentials are stored separately from the personal account.
+
+To add a profile, create `<profile>/settings.json` and `<profile>/CLAUDE.md`,
+add a `setup_profile` call to `install.sh`, a workspace check to
+`profiles.zsh`, and a `.gitignore` exception for the new `CLAUDE.md`.
 
 Editors and the desktop app don't go through the shell wrapper, so they use the
 personal profile unless `CLAUDE_CONFIG_DIR` is set for them.
