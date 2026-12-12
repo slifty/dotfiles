@@ -13,6 +13,9 @@ take precedence where they conflict.
 - Ask before doing anything destructive, hard to reverse, or outward-facing
   (deleting files, force-pushing a shared branch, publishing). Approval in one
   context does not carry to the next.
+- When using text I wrote (commit messages, PR text, docs), keep my spacing.
+  Do not convert double spaces after a sentence to single spaces. Rewrapping
+  lines to fit a length limit is fine.
 
 ## Git
 
