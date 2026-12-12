@@ -1,10 +1,13 @@
 ---
 name: adopt-lint-rules
-description: Fix lint failures caused by new or stricter lint rules. Use when a dependency update (such as a Dependabot PR) fails lint, or when enabling a lint rule that existing code does not pass.
+description: Fix lint or formatting failures caused by new or stricter lint rules, or by a formatter update (such as Prettier or one of its plugins). Use when a dependency update (such as a Dependabot PR) fails lint or a format check, or when enabling a lint rule that existing code does not pass.
 ---
 
 Every commit must pass the project's checks on its own. Project rules win on
 conflict. This skill does not grant permission to commit or push.
+
+This skill is the agreed approach. Don't ask whether to follow it; ask only
+for the permissions it does not grant.
 
 1. Find every failing rule, and confirm the failures come from the update.
 2. Amend the update commit to turn off only those rules, in one temporary
@@ -29,3 +32,25 @@ conflict. This skill does not grant permission to commit or push.
    to the commit being replaced.
 
 If a rule doesn't suit the project, ask before leaving it off permanently.
+
+## Formatter changes
+
+A formatter update (Prettier, a Prettier plugin, and the like) has no rules to
+turn off, so treat each package that changes the output as one rule:
+
+1. Find which package changes the output, and check that the reformatted code
+   behaves and renders the same.
+2. In the update commit, add the files it reformats to the formatter's ignore
+   file in one temporary, labelled block:
+
+    ```
+    # Files not yet formatted for prettier-plugin-svelte 4.2. Each comes out of
+    # this block in a commit of its own, alongside the reformatting it took.
+    ```
+
+3. Add one commit per package that removes its entries and reformats only
+   those files. Title it with the package and version:
+
+    ```
+    Apply `prettier-plugin-svelte` 4.2 formatting
+    ```
