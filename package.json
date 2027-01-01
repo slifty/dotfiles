@@ -9,7 +9,7 @@
 	},
 	"devDependencies": {
 		"prettier": "^3.10.1",
-		"prettier-plugin-sh": "^0.20.2"
+		"prettier-plugin-sh": "^0.21.0"
 	},
 	"keywords": [
 		"dotfiles",
